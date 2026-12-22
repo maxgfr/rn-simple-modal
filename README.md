@@ -8,6 +8,8 @@ A zero-dependencies and lightweight modal without animation for [react-native](h
 yarn add rn-simple-modal
 ```
 
+It needs React 16.8 or later, for Hooks, and React Native 0.63 or later, for `Pressable`.
+
 ## Usage
 
 ```tsx
