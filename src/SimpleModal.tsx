@@ -6,7 +6,7 @@ export type SimpleModalProps = {
   children: React.ReactNode;
 };
 
-export const SimpleModal = (props: SimpleModalProps) => {
+export const SimpleModal = (props: SimpleModalProps): React.ReactElement => {
   return (
     <>
       {props.isVisible && (

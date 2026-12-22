@@ -22,4 +22,14 @@ describe('SimpleModal', () => {
     const text = component.getByTestId('text');
     expect(text.props.children).toBe('Bonjour');
   });
+
+  it('renders nothing when it is not visible', () => {
+    const component = render(
+      <SimpleModal isVisible={false}>
+        <Text testID="text">Bonjour</Text>
+      </SimpleModal>,
+    );
+    expect(component.queryByTestId('text')).toBeNull();
+    expect(component.toJSON()).toBeNull();
+  });
 });
