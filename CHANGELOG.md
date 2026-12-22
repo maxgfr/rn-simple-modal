@@ -1,3 +1,16 @@
+# [1.3.0](https://github.com/[secure]/rn-[secure]-[secure]/compare/v1.2.2...v1.3.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* give the component a return type that React 19 accepts ([00a2d1a](https://github.com/[secure]/rn-[secure]-[secure]/commit/00a2d1a7807fc016da67c20f4dca835c1d860356))
+* publish compiled JSX ([57704c3](https://github.com/[secure]/rn-[secure]-[secure]/commit/57704c3326d16a573bf3604240d89570e861812f))
+
+
+### Features
+
+* add onRequestClose and style ([a2369e6](https://github.com/[secure]/rn-[secure]-[secure]/commit/a2369e6e5f047cb5a572de68d00a940a37a1a061))
+
 # [1.2.0](https://github.com/maxgfr/rn-simple-modal/compare/v1.1.4...v1.2.0) (2022-12-03)
 
 
