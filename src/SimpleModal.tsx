@@ -21,30 +21,54 @@ export type SimpleModalProps = {
   style?: StyleProp<ViewStyle>;
 };
 
+type OpenModal = Pick<SimpleModalProps, 'onRequestClose' | 'style'>;
+
+/** The modals on screen that can be closed, the last shown at the end. */
+const openModals: OpenModal[] = [];
+
+const getZIndex = ({style}: OpenModal): number =>
+  StyleSheet.flatten([styles.container, style]).zIndex ?? 0;
+
+/** The modal that covers the others: highest `zIndex`, then last shown. */
+const getFrontModal = (): OpenModal =>
+  openModals.reduce((front, modal) =>
+    getZIndex(modal) >= getZIndex(front) ? modal : front,
+  );
+
 export const SimpleModal = ({
   isVisible,
   children,
   onRequestClose,
   style,
 }: SimpleModalProps): React.ReactElement => {
-  const onRequestCloseRef = React.useRef(onRequestClose);
-  onRequestCloseRef.current = onRequestClose;
+  const modal = React.useRef<OpenModal>({}).current;
   const isClosable = isVisible && onRequestClose !== undefined;
+
+  // Not while rendering: React may drop a render, and keep the former one shown
+  React.useLayoutEffect(() => {
+    modal.onRequestClose = onRequestClose;
+    modal.style = style;
+  });
 
   React.useEffect(() => {
     if (!isClosable) {
       return;
     }
+    openModals.push(modal);
     const subscription = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
-        onRequestCloseRef.current?.();
+        // Android asks the last modal shown, which may be behind another one
+        getFrontModal().onRequestClose?.();
         // Handled: the screen behind must not go back too
         return true;
       },
     );
-    return () => subscription.remove();
-  }, [isClosable]);
+    return () => {
+      openModals.splice(openModals.indexOf(modal), 1);
+      subscription.remove();
+    };
+  }, [isClosable, modal]);
 
   return (
     <>

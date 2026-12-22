@@ -11,12 +11,12 @@ yarn add rn-simple-modal
 ## Usage
 
 ```tsx
-import {useState} from 'react';
+import * as React from 'react';
 import {Button, Text, View} from 'react-native';
 import {SimpleModal} from 'rn-simple-modal';
 
 export const Screen = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = React.useState(false);
 
   return (
     <View style={{flex: 1}}>
@@ -36,11 +36,13 @@ export const Screen = () => {
 
 The modal covers its parent, not the whole screen: put it last in the root view of the screen. On iOS, VoiceOver then ignores the other children of that view while the modal is shown.
 
+When several modals are shown, the back button of Android closes the one with the highest `zIndex` in its `style` (100 by default), then the last shown.
+
 ### Props
 
-| Prop             | Type                   | Description                                                                                                                                   |
-| ---------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `isVisible`      | `boolean`              | Whether the modal is shown.                                                                                                                   |
-| `children`       | `ReactNode`            | The content.                                                                                                                                  |
+| Prop             | Type                   | Description                                                                                                                                                                                           |
+| ---------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isVisible`      | `boolean`              | Whether the modal is shown.                                                                                                                                                                           |
+| `children`       | `ReactNode`            | The content.                                                                                                                                                                                          |
 | `onRequestClose` | `() => void`           | Optional. Called when the user presses outside of the content, presses the back button of Android, or makes the VoiceOver escape gesture on iOS. Without it, the modal does not react to any of them. |
-| `style`          | `StyleProp<ViewStyle>` | Optional. Style of the backdrop, which also places the content: `{justifyContent: 'flex-end'}` puts it at the bottom.                         |
+| `style`          | `StyleProp<ViewStyle>` | Optional. Style of the backdrop, which also places the content: `{justifyContent: 'flex-end'}` puts it at the bottom.                                                                                 |
