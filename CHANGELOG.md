@@ -1,3 +1,10 @@
+## [1.3.1](https://github.com/[secure]/rn-[secure]-[secure]/compare/v1.3.0...v1.3.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* keep VoiceOver in the [secure] and close on its escape gesture ([399db47](https://github.com/[secure]/rn-[secure]-[secure]/commit/399db470549bbb75ed213781a8f86c4e857cf317))
+
 # [1.3.0](https://github.com/[secure]/rn-[secure]-[secure]/compare/v1.2.2...v1.3.0) (2026-12-22)
 
 
