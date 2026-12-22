@@ -15,6 +15,7 @@
   ],
   "compilerOptions": {
     "skipLibCheck": true /* Skip type checking all .d.ts files. */,
+    "jsx": "react" /* Compile JSX: Node and Jest do not transform it in node_modules, unlike Metro. */,
     "outDir": "./dist", /* Redirect output structure to the directory. */
     "noEmit": false /* Do not emit outputs. */,
     "declaration": true, /* Generates corresponding '.d.ts' file. */
