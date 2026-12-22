@@ -96,6 +96,19 @@ describe('SimpleModal options', () => {
     expect(remove).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps VoiceOver in the modal, and closes on its escape gesture', () => {
+    const onRequestClose = jest.fn();
+    const component = render(
+      <SimpleModal isVisible={true} onRequestClose={onRequestClose}>
+        <Content />
+      </SimpleModal>,
+    );
+    const backdrop = component.toJSON() as ReactTestRendererJSON;
+    expect(backdrop.props.accessibilityViewIsModal).toBe(true);
+    backdrop.props.onAccessibilityEscape();
+    expect(onRequestClose).toHaveBeenCalledTimes(1);
+  });
+
   it('applies the style on top of its own', () => {
     const component = render(
       <SimpleModal isVisible={true} style={{justifyContent: 'flex-end'}}>

@@ -12,8 +12,9 @@ export type SimpleModalProps = {
   isVisible: boolean;
   children: React.ReactNode;
   /**
-   * Called when the user presses outside of the content, or the back button of
-   * Android. Without it, both do nothing for the modal.
+   * Called when the user presses outside of the content, presses the back button
+   * of Android, or makes the escape gesture of VoiceOver on iOS. Without it, none
+   * of them does anything for the modal.
    */
   onRequestClose?: () => void;
   /** Style of the backdrop, which also places the content. */
@@ -48,7 +49,11 @@ export const SimpleModal = ({
   return (
     <>
       {isVisible && (
-        <View style={[styles.container, style]}>
+        <View
+          // iOS: VoiceOver stays in the modal, and its escape gesture closes it
+          accessibilityViewIsModal={true}
+          onAccessibilityEscape={onRequestClose}
+          style={[styles.container, style]}>
           {onRequestClose && (
             // Not an accessible element: screen readers use the content
             <Pressable

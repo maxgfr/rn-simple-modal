@@ -34,7 +34,7 @@ export const Screen = () => {
 };
 ```
 
-The modal covers its parent, not the whole screen: put it last in the root view of the screen.
+The modal covers its parent, not the whole screen: put it last in the root view of the screen. On iOS, VoiceOver then ignores the other children of that view while the modal is shown.
 
 ### Props
 
@@ -42,5 +42,5 @@ The modal covers its parent, not the whole screen: put it last in the root view 
 | ---------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `isVisible`      | `boolean`              | Whether the modal is shown.                                                                                                                   |
 | `children`       | `ReactNode`            | The content.                                                                                                                                  |
-| `onRequestClose` | `() => void`           | Optional. Called when the user presses outside of the content, or the back button of Android. Without it, the modal does not react to either. |
+| `onRequestClose` | `() => void`           | Optional. Called when the user presses outside of the content, presses the back button of Android, or makes the VoiceOver escape gesture on iOS. Without it, the modal does not react to any of them. |
 | `style`          | `StyleProp<ViewStyle>` | Optional. Style of the backdrop, which also places the content: `{justifyContent: 'flex-end'}` puts it at the bottom.                         |
