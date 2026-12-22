@@ -21,7 +21,9 @@ export const Screen = () => {
   return (
     <View style={{flex: 1}}>
       <Button title="Open" onPress={() => setIsVisible(true)} />
-      <SimpleModal isVisible={isVisible}>
+      <SimpleModal
+        isVisible={isVisible}
+        onRequestClose={() => setIsVisible(false)}>
         <View style={{backgroundColor: 'white', padding: 16}}>
           <Text>Hello</Text>
           <Button title="Close" onPress={() => setIsVisible(false)} />
@@ -33,3 +35,12 @@ export const Screen = () => {
 ```
 
 The modal covers its parent, not the whole screen: put it last in the root view of the screen.
+
+### Props
+
+| Prop             | Type                   | Description                                                                                                                                   |
+| ---------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isVisible`      | `boolean`              | Whether the modal is shown.                                                                                                                   |
+| `children`       | `ReactNode`            | The content.                                                                                                                                  |
+| `onRequestClose` | `() => void`           | Optional. Called when the user presses outside of the content, or the back button of Android. Without it, the modal does not react to either. |
+| `style`          | `StyleProp<ViewStyle>` | Optional. Style of the backdrop, which also places the content: `{justifyContent: 'flex-end'}` puts it at the bottom.                         |

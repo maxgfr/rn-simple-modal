@@ -1,16 +1,65 @@
 import * as React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {
+  BackHandler,
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from 'react-native';
 
 export type SimpleModalProps = {
   isVisible: boolean;
   children: React.ReactNode;
+  /**
+   * Called when the user presses outside of the content, or the back button of
+   * Android. Without it, both do nothing for the modal.
+   */
+  onRequestClose?: () => void;
+  /** Style of the backdrop, which also places the content. */
+  style?: StyleProp<ViewStyle>;
 };
 
-export const SimpleModal = (props: SimpleModalProps): React.ReactElement => {
+export const SimpleModal = ({
+  isVisible,
+  children,
+  onRequestClose,
+  style,
+}: SimpleModalProps): React.ReactElement => {
+  const onRequestCloseRef = React.useRef(onRequestClose);
+  onRequestCloseRef.current = onRequestClose;
+  const isClosable = isVisible && onRequestClose !== undefined;
+
+  React.useEffect(() => {
+    if (!isClosable) {
+      return;
+    }
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        onRequestCloseRef.current?.();
+        // Handled: the screen behind must not go back too
+        return true;
+      },
+    );
+    return () => subscription.remove();
+  }, [isClosable]);
+
   return (
     <>
-      {props.isVisible && (
-        <View style={styles.container}>{props.children}</View>
+      {isVisible && (
+        <View style={[styles.container, style]}>
+          {onRequestClose && (
+            // Not an accessible element: screen readers use the content
+            <Pressable
+              accessible={false}
+              onPress={onRequestClose}
+              style={StyleSheet.absoluteFill}
+              testID="simple-modal-backdrop"
+            />
+          )}
+          {children}
+        </View>
       )}
     </>
   );
