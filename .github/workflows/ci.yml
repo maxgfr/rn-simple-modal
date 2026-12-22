@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: yarn
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Lint
+        run: yarn lint
+      - name: Test
+        run: yarn test
+      - name: Build
+        run: yarn build
+      # React Native needs a device or a bundler: replace it, and render the modal
+      - name: Check the packed package
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          npm init --yes
+          npm install --legacy-peer-deps react@18 react-test-renderer@18 "$RUNNER_TEMP"/*.tgz
+          test -f node_modules/rn-simple-modal/dist/index.d.ts
+          cat > check.js <<'EOF'
+          const Module = require('node:module');
+          const load = Module._load;
+          const native = {
+            BackHandler: { addEventListener: () => ({ remove() {} }) },
+            Pressable: 'Pressable',
+            StyleSheet: { absoluteFill: {}, create: (styles) => styles },
+            View: 'View',
+          };
+          Module._load = (id, ...rest) =>
+            id === 'react-native' ? native : load(id, ...rest);
+          globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+          const { createElement } = require('react');
+          const { act, create } = require('react-test-renderer');
+          const { SimpleModal } = require('rn-simple-modal');
+          const render = (isVisible) => {
+            let root;
+            act(() => {
+              root = create(createElement(SimpleModal, { isVisible }, 'Hello'));
+            });
+            return JSON.stringify(root.toJSON());
+          };
+          if (render(false) !== 'null' || !render(true).includes('Hello')) process.exit(1);
+          console.log('Rendered', render(true));
+          EOF
+          node check.js
