@@ -48,3 +48,7 @@ When several modals are shown, the back button of Android closes the one with th
 | `children`       | `ReactNode`            | The content.                                                                                                                                                                                          |
 | `onRequestClose` | `() => void`           | Optional. Called when the user presses outside of the content, presses the back button of Android, or makes the VoiceOver escape gesture on iOS. Without it, the modal does not react to any of them. |
 | `style`          | `StyleProp<ViewStyle>` | Optional. Style of the backdrop, which also places the content: `{justifyContent: 'flex-end'}` puts it at the bottom.                                                                                 |
+
+## License
+
+[MIT](LICENSE)
