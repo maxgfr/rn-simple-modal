@@ -1,3 +1,12 @@
+## [1.3.2](https://github.com/maxgfr/rn-simple-modal/compare/v1.3.1...v1.3.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* declare the versions of React and React Native it needs ([76842f5](https://github.com/maxgfr/rn-simple-modal/commit/76842f50396ff59c483c69d8e85105dbad2633bf))
+* let the back button close the modal in front ([091c9d6](https://github.com/maxgfr/rn-simple-modal/commit/091c9d61e39b77a8021177df5448e50632c39c2d))
+* ship the text of the MIT license ([5a9f230](https://github.com/maxgfr/rn-simple-modal/commit/5a9f2307de0e6fe03ca0a7d8185db1a420b705fd))
+
 ## [1.3.1](https://github.com/maxgfr/rn-simple-modal/compare/v1.3.0...v1.3.1) (2026-12-22)
 
 
