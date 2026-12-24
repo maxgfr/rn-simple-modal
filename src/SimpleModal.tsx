@@ -29,18 +29,13 @@ const openModals: OpenModal[] = [];
 const getZIndex = ({style}: OpenModal): number =>
   StyleSheet.flatten([styles.container, style]).zIndex ?? 0;
 
-/**
- * Of the modals that can be closed, the one that covers the others: highest
- * `zIndex`, then last shown.
- */
+/** The modal that covers the others: highest `zIndex`, then last shown. */
 const getFrontModal = (): OpenModal | undefined =>
-  openModals
-    .filter(({onRequestClose}) => onRequestClose !== undefined)
-    .reduce<OpenModal | undefined>(
-      (front, modal) =>
-        !front || getZIndex(modal) >= getZIndex(front) ? modal : front,
-      undefined,
-    );
+  openModals.reduce<OpenModal | undefined>(
+    (front, modal) =>
+      !front || getZIndex(modal) >= getZIndex(front) ? modal : front,
+    undefined,
+  );
 
 export const SimpleModal = ({
   isVisible,
@@ -75,7 +70,8 @@ export const SimpleModal = ({
     const subscription = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
-        // Android asks the last modal shown, which may be behind another one
+        // Android asks the last modal shown, which may be behind another one. When
+        // the one in front cannot be closed, those it covers stay open too
         getFrontModal()?.onRequestClose?.();
         // Handled: the screen behind must not go back too
         return true;

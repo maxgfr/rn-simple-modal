@@ -186,6 +186,28 @@ describe('SimpleModal options', () => {
     expect(counts()).toEqual([1, 1, 1]);
   });
 
+  it('closes nothing on the back button behind a modal that cannot be closed', () => {
+    const onClose = jest.fn();
+    const screen = (isFrontShown: boolean) => (
+      <>
+        <SimpleModal isVisible={true} onRequestClose={onClose}>
+          <Content />
+        </SimpleModal>
+        <SimpleModal isVisible={isFrontShown}>
+          <Content />
+        </SimpleModal>
+      </>
+    );
+    const component = render(screen(false));
+    component.rerender(screen(true));
+    expect(pressBack()).toBe(true);
+    expect(onClose).not.toHaveBeenCalled();
+
+    component.rerender(screen(false));
+    pressBack();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps the order of the modals when one could not be closed for a while', () => {
     const onClose = {behind: jest.fn(), front: jest.fn()};
     const screen = (isBusy: boolean, isFrontShown = true) => (

@@ -38,7 +38,7 @@ export const Screen = () => {
 
 The modal covers its parent, not the whole screen: put it last in the root view of the screen. On iOS, VoiceOver then ignores the other children of that view while the modal is shown.
 
-When several modals are shown, the back button of Android closes the one with the highest `zIndex` in its `style` (100 by default), then the last shown.
+When several modals are shown, the back button of Android closes the one with the highest `zIndex` in its `style` (100 by default), then the last shown. If that one has no `onRequestClose`, the button closes none of them.
 
 ### Props
 
