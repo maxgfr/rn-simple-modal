@@ -1,3 +1,10 @@
+## [1.3.3](https://github.com/maxgfr/rn-simple-modal/compare/v1.3.2...v1.3.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* keep the order of the modals when one could not be closed for a while ([dc56162](https://github.com/maxgfr/rn-simple-modal/commit/dc56162c5264fe4e2100bdccd8a208c33e058f19))
+
 ## [1.3.2](https://github.com/maxgfr/rn-simple-modal/compare/v1.3.1...v1.3.2) (2026-12-22)
 
 
