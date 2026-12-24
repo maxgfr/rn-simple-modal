@@ -1,3 +1,10 @@
+## [1.3.4](https://github.com/maxgfr/rn-simple-modal/compare/v1.3.3...v1.3.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* close nothing behind a modal that cannot be closed ([a885215](https://github.com/maxgfr/rn-simple-modal/commit/a88521564353a450548bc6677dc013068c6c6973))
+
 ## [1.3.3](https://github.com/maxgfr/rn-simple-modal/compare/v1.3.2...v1.3.3) (2026-12-24)
 
 
