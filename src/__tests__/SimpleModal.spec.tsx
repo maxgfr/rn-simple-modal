@@ -186,6 +186,29 @@ describe('SimpleModal options', () => {
     expect(counts()).toEqual([1, 1, 1]);
   });
 
+  it('keeps the order of the modals when one could not be closed for a while', () => {
+    const onClose = {behind: jest.fn(), front: jest.fn()};
+    const screen = (isBusy: boolean, isFrontShown = true) => (
+      <>
+        <SimpleModal
+          isVisible={true}
+          onRequestClose={isBusy ? undefined : onClose.behind}>
+          <Content />
+        </SimpleModal>
+        <SimpleModal isVisible={isFrontShown} onRequestClose={onClose.front}>
+          <Content />
+        </SimpleModal>
+      </>
+    );
+    const component = render(screen(false, false));
+    component.rerender(screen(false));
+    component.rerender(screen(true));
+    component.rerender(screen(false));
+    expect(pressBack()).toBe(true);
+    expect(onClose.behind).not.toHaveBeenCalled();
+    expect(onClose.front).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps VoiceOver in the modal, and closes on its escape gesture', () => {
     const onRequestClose = jest.fn();
     const component = render(

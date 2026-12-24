@@ -23,17 +23,24 @@ export type SimpleModalProps = {
 
 type OpenModal = Pick<SimpleModalProps, 'onRequestClose' | 'style'>;
 
-/** The modals on screen that can be closed, the last shown at the end. */
+/** The modals on screen, the last shown at the end. */
 const openModals: OpenModal[] = [];
 
 const getZIndex = ({style}: OpenModal): number =>
   StyleSheet.flatten([styles.container, style]).zIndex ?? 0;
 
-/** The modal that covers the others: highest `zIndex`, then last shown. */
-const getFrontModal = (): OpenModal =>
-  openModals.reduce((front, modal) =>
-    getZIndex(modal) >= getZIndex(front) ? modal : front,
-  );
+/**
+ * Of the modals that can be closed, the one that covers the others: highest
+ * `zIndex`, then last shown.
+ */
+const getFrontModal = (): OpenModal | undefined =>
+  openModals
+    .filter(({onRequestClose}) => onRequestClose !== undefined)
+    .reduce<OpenModal | undefined>(
+      (front, modal) =>
+        !front || getZIndex(modal) >= getZIndex(front) ? modal : front,
+      undefined,
+    );
 
 export const SimpleModal = ({
   isVisible,
@@ -50,25 +57,32 @@ export const SimpleModal = ({
     modal.style = style;
   });
 
+  // Apart from `isClosable`: a modal that cannot be closed keeps its place
+  React.useEffect(() => {
+    if (!isVisible) {
+      return;
+    }
+    openModals.push(modal);
+    return () => {
+      openModals.splice(openModals.indexOf(modal), 1);
+    };
+  }, [isVisible, modal]);
+
   React.useEffect(() => {
     if (!isClosable) {
       return;
     }
-    openModals.push(modal);
     const subscription = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
         // Android asks the last modal shown, which may be behind another one
-        getFrontModal().onRequestClose?.();
+        getFrontModal()?.onRequestClose?.();
         // Handled: the screen behind must not go back too
         return true;
       },
     );
-    return () => {
-      openModals.splice(openModals.indexOf(modal), 1);
-      subscription.remove();
-    };
-  }, [isClosable, modal]);
+    return () => subscription.remove();
+  }, [isClosable]);
 
   return (
     <>
